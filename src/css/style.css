@@ -1,0 +1,254 @@
+html{
+    scroll-behavior: smooth; /* para a rolagem da página ser suave */
+}
+
+body{
+    font-family: 'Chalet' ,sans-serif;
+    background-color: #282828;
+    color: #fff;
+    
+}
+
+.cabecalho{
+    background-color: #1a1a1a;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 80px;
+    align-items: center;
+    border-bottom: 1px solid #282828;
+}
+
+.cabecalho .menu {
+    display: flex;
+    gap: 40px;
+}
+
+.cabecalho .menu li a{
+    padding:20px;
+    color: #e8e8e8;
+    font-weight: bold;
+    font-size: 15px;
+    font-family: 'Chalet';
+}
+
+.cabecalho .menu li a:hover{
+    border-bottom: solid 2px white;
+    color: rgb(180, 189, 194);
+    transition: ease-in-out 0.7s;
+  
+}
+
+.home{
+    display: flex;
+    position: relative; /* para o texto ficar por cima da imagem */
+    min-height: calc(100vh - 80px); /* para ocupar toda a tela menos o cabeçalho (diminui pela altura do cabeçalho) */
+}
+
+.home::after{
+    /* background-color:blue; */
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, .85), rgba(0, 0, 0, .7) 35%, transparent 65%);
+
+    /* cria um gradiente para dar um efeito de sombra na imagem para ficar melhor visivel o texto */
+}
+
+.home .imagem-fundo{
+    width: 100%;
+    object-fit: cover; /* para a imagem ocupar toda a tela */
+}
+
+.home .informacoes{
+    /* background-color: purple; */
+    position: absolute;
+     z-index: 1;/*para a informação ficar por cima da imagem */
+      min-height: calc(100vh - 80px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 30px;
+      padding: 80px 80px 80px 170px; /* para o texto não ficar colado na borda da tela */
+      max-width: 1280px; /* para o texto não ficar muito grande */
+}
+
+.home .informacoes img{
+    max-width: 150px;
+   
+}
+
+.home .informacoes .lista-de-jogos{
+    display: flex;
+    gap: 32px;
+}
+
+.home .informacoes .lista-de-jogos img{
+   max-width: 130px;
+}
+
+.home .informacoes .titulo{
+    font-size: 55px;
+    font-family: 'ChaletComprime';
+    
+}
+
+.home .informacoes .texto{
+    font-size: 18px;
+    font-family: 'Chalet';
+    line-height: 1.6;
+}
+
+.btn-comprar ,.btn-informacoes{
+    background-color:rgba(255, 255, 255, 0.1);
+    border: 0.5px solid #1e1d1d;
+    font-family: 'ChaletComprime';
+    text-transform: uppercase;
+    border-radius: 4px;
+    font-size: 28px;
+    width:50%;
+    text-align: center;
+    padding: 20px 40px;
+    transition:all .3s ease-in;
+}
+
+.btn-informacoes{
+    cursor: pointer;
+    color: #fff;
+    width: 100%;
+}
+
+
+.btn-comprar:hover{
+    background-color: #fff;
+    color: #000;
+   
+    
+}
+
+.compre-ja .capa-do-jogo{
+    width: 270px;
+}
+
+.compre-ja{
+    display:flex;
+    flex-direction: column;
+    text-align: center;   
+    padding: 50px;
+    gap: 30px;
+    align-items: center;
+}
+
+.compre-ja .titulo{
+    font-family: 'ChaletComprime';
+    font-size: 50px;
+    font-weight: 700;
+    margin-bottom: 50px;
+}
+
+.compre-ja .cartao{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #1a1a1a;
+    padding: 80px;
+    gap:40px;
+    border-radius: 10px;
+    width: 100%;
+    
+}
+
+.compre-ja .informacoes{
+    display: flex;
+    flex-direction: column;
+    gap:30px;
+}
+
+.compre-ja .titulo{
+    font-family: 'ChaletComprime';
+    font-size: 80px;
+    font-weight: 700;
+}
+
+.compre-ja .cartao .informacoes h3{
+    font-family: 'ChaletComprime';
+    font-size: 52px;
+    font-weight: 700;
+}
+
+.compre-ja .cartao .informacoes p{
+    font-family: 'Chalet';
+    font-size: 16px;
+    line-height: 1.6;
+    color: #e8e8e8;
+}
+
+.compre-ja .cartao .plataformas{
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.compre-ja  .btn-informacoes{
+    margin: 15px;
+    box-sizing: border-box;
+}
+
+ .compre-ja  .btn-informacoes .plataformas{
+    display: flex;
+    flex-direction: column;
+    margin: 15px 0;
+    gap: 20px;
+    transition: all .3s ease-in;
+   display: none;  /* para esconder a lista de plataformas inicialmente, e só mostrar quando o botão for clicado */
+    opacity: 0; /* para esconder a lista de plataformas inicialmente, e só mostrar quando o botão for clicado */
+ }
+
+ .compre-ja  .btn-informacoes .plataformas.ativo{
+    display: flex; /* para mostrar a lista de plataformas quando o botão for clicado */
+    opacity: 1; /* para mostrar a lista de plataformas quando o botão for clicado */
+ }
+
+ .compre-ja  .btn-informacoes .plataformas li{
+    padding: 20px;
+ }
+
+ .compre-ja  .btn-informacoes .plataformas li:nth-child(1){
+   border: 1px solid #00439c;
+}
+
+.compre-ja  .btn-informacoes .plataformas li:nth-child(1):hover{
+   background-color: #00439c;
+}
+.compre-ja  .btn-informacoes .plataformas li:nth-child(2){
+   border: 1px solid #387a26;
+}
+
+.compre-ja  .btn-informacoes .plataformas li:nth-child(2):hover{
+   background-color: #387a26;
+}
+
+.compre-ja .btn-informacoes .plataformas li:nth-child(3) {
+   border: 1px solid #00439c;
+}
+
+.compre-ja .btn-informacoes .plataformas li:nth-child(3):hover {
+   background-color: #00439c;
+}
+
+.compre-ja .btn-informacoes .plataformas li:nth-child(4) {
+   border: 1px solid #387a26; 
+}
+
+.compre-ja .btn-informacoes .plataformas li:nth-child(4):hover {
+   background-color: #387a26;
+}
+.compre-ja .btn-informacoes .plataformas li:nth-child(5) {
+   border: 1px solid #fcaf17; 
+}
+
+.compre-ja .btn-informacoes .plataformas li:nth-child(5):hover {
+   background-color: #fcaf17;
+}
